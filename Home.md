@@ -1,14 +1,16 @@
-| With Lambico you can add DAOs to your entities just writing only their interfaces, with no implementation.
+<script type="text/javascript" src="http://www.openhub.net/p/487341/widgets/project_users.js"></script>
+
+<script type="text/javascript" src="http://www.openhub.net/p/487341/widgets/project_partner_badge.js"></script>
+
+With Lambico you can add DAOs to your entities just writing only their interfaces, with no implementation.
 
 For example:
 
 ```
 @Dao(entity=Person.class)
-
 public interface PersonDao extends GenericDao<Person, Long> {
 
 }
-
 ```
 
 You don't need to write anything else, your DAO will be instrumented at runtime with all the methods you can expect: read, create, delete, store, findAll, etc.
@@ -17,13 +19,9 @@ If you need your specific query methods, you can simply add them to your interfa
 
 ```
 @Dao(entity=Person.class)
-
 public interface PersonDao extends GenericDao<Person, Long> {
-
   List<Person> findByFirstName(String firstName);
-
 }
-
 ```
 
 The findByFirstName method will be instrumented exactly as you expect, querying the Person entity for all instances having the `firstName` property equal to the passed parameter.
@@ -49,11 +47,11 @@ Get the type of project you prefer, build it, and execute the `org.lambico.examp
 
 3.  Build the project, typing:
 
-    > `mvn package`
+> `mvn package`
 
 4.  Run the application, typing:
 
-    > `java -jar target/consoleSpringHibernate-1.0-SNAPSHOT-executeMe.jar`
+> `java -jar target/consoleSpringHibernate-1.0-SNAPSHOT-executeMe.jar`
 
 ## Trying the example with Eclipse
 
@@ -73,80 +71,54 @@ Following the main class of the example:
 package org.lambico.example.consolespringhibernate.app;
 
 import java.util.List;
-
 import javax.annotation.Resource;
-
 import org.lambico.example.consolespringhibernate.dao.BookDao;
-
 import org.lambico.example.consolespringhibernate.po.Book;
-
 import org.lambico.example.consolespringhibernate.util.ApplicationContextHolder;
 
 public class UseBookDAO {
 
     @Resource
-
     private BookDao bookDao;
 
     public UseBookDAO() {
-
         ApplicationContextHolder.autowireBeanProperties(this);
-
     }
 
     public static void main(String[] args) {
-
         UseBookDAO app = new UseBookDAO();
-
         Book myBook = new Book("Lambico Team", "Lambico: easy persistence");
-
         Book myBook2 = new Book("Mario Rossi", "My life");
-
         Book myBook3 = new Book("Lambico Team", "Lambico: tips & trick");
-
         Book myBook4 = new Book("The Hitchhiker's Guide to the Galaxy",
-
                 "Douglas Adams", 320);
 
         app.bookDao.create(myBook);
-
         app.bookDao.create(myBook2);
-
         app.bookDao.create(myBook3);
-
         app.bookDao.create(myBook4);
 
         System.out.println("Searching for Lambico Team's books...");
 
         List<Book> myBooks = app.bookDao.findByAuthor("Lambico Team");
-
         System.out.println(myBooks.size()+" result(s) found!");
 
         for (Book book : myBooks) {
-
             System.out.println(book);
-
         }
-
     }
-
 }
-
 ```
 
 The expected output is:
 
 ```
 ... (some log lines)
-
 Searching for Lambico Team's books...
-
 2 result(s) found!
-
 Book{numPages=0 ; author=Lambico Team ; title=Lambico: easy persistence ; borrower=null}
-
 Book{numPages=0 ; author=Lambico Team ; title=Lambico: tips & trick ; borrower=null}
-
 ```
 
- | <wiki:gadget url="http://www.ohloh.net/p/487341/widgets/project_users.xml" height="100" border="0"><wiki:gadget url="http://www.ohloh.net/p/487341/widgets/project_partner_badge.xml" height="53" border="0"></wiki:gadget></wiki:gadget> |
+<a url="http://www.ohloh.net/p/487341/widgets/project_users.xml" height="100" border="0"/>
+<a url="http://www.ohloh.net/p/487341/widgets/project_partner_badge.xml" height="53" border="0"/>
